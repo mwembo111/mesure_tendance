@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>TENDANCES CENTRALES</title>
+</head>
+<body>
+
+    <h1>
+        <p>Welcome dear statisticians!</p>
+        <p>This is a calculator of center tendency measure</p>
+    </h1>
+
+    <form method="POST">
+        <input type="text" name="data" placeholder="Entrez des nombres séparés par des virgules" required>
+        <button type="submit">Calculer</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <p>Moyenne : {{ result['mean'] }}</p>
+        <p>Médiane : {{ result['median'] }}</p>
+        <p>Mode : {{ result['mode'] }}</p>
+    </div>
+    {% endif %}
+
+    <h2>
+        <p>Cette application nous aide à calculer les mesures de tendance centrale qui sont :</p>
+        <ul>
+            <li>La moyenne</li>
+            <li>La médiane</li>
+            <li>La mode</li>
+        </ul>
+    </h2>
+
+    <footer>
+        <h3>
+            <p>Conçue par :</p>
+            <p>BIGIRIMANA Audifax</p>
+            <p>Étudiant de Master I</p>
+            <p>En statistique appliquée et informatique décisionnelle.</p>
+            <p>Campus NYAMUGERERA</p>
+        </h3>
+    </footer>
+
+</body>
+</html>
